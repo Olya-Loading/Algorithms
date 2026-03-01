@@ -1,0 +1,77 @@
+import java.util.Iterator;
+
+
+class Main {
+    public static void main(String[] args) {
+    StringList list = new StringList(3);
+    list.add("A");
+    list.add("B");
+    list.add("C");
+    list.add("D");
+
+    Iterator<String> iterator = list.iterator();
+
+    System.out.println(iterator.hasNext());
+    System.out.println(iterator.next());
+
+        System.out.println(iterator.hasNext());
+        System.out.println(iterator.next());
+
+        System.out.println(iterator.hasNext());
+        System.out.println(iterator.next());
+
+        System.out.println(iterator.hasNext());
+        System.out.println(iterator.next());
+
+        for(String el : list.getArrayList()){
+            System.out.println(el);
+        }
+        
+    }
+}
+
+_______________________________________________________________
+import java.util.ArrayList;
+import java.util.Iterator;
+
+public class StringList implements Iterable<String> {
+    ArrayList<String> strings;
+    public StringList(int size) {
+        strings = new ArrayList<>(size);
+    }
+
+    public ArrayList<String> getArrayList(){
+        return strings;
+    }
+
+    public ArrayList<String> getStrings() {
+        return strings;
+    }
+
+    public void add(String num){
+        strings.add(num);
+    }
+
+    @Override
+    public Iterator<String> iterator() {
+        return new MyStringIterator();
+    }
+
+    private class MyStringIterator implements Iterator<String> {
+        private int index = 0;
+        @Override
+        public boolean hasNext() {
+            if(index < strings.size()){
+                return true;
+            }
+            return false;
+        }
+
+        @Override
+        public String next() {
+            index++;
+            return strings.get(index - 1);
+        }
+
+        }
+    }

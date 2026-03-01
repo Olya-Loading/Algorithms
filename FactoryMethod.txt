@@ -1,0 +1,46 @@
+abstract class Transport{
+    String name_transport;
+    abstract void drive();
+}
+class Car extends Transport{
+    String name_transport;
+    @Override
+    void drive(){
+        System.out.println("Car");
+    }
+
+}
+class Bike extends Transport{
+    String name_transport;
+    @Override
+    void drive(){
+        System.out.println("Bike");;
+    }
+}
+abstract class TransportFactory{
+    String name_transport;
+    public abstract Transport createTransport();
+}
+class CarFactory extends TransportFactory{
+    @Override
+    public Transport createTransport() {
+        return new Car();
+    };
+
+}
+class BikeFactory extends TransportFactory{
+    @Override
+    public Transport createTransport() {
+        return new Bike();
+    }
+}
+public class Main{
+    public static void main(String[] args) {
+        TransportFactory transport = new BikeFactory();
+        TransportFactory transport2 = new CarFactory();
+
+        transport.createTransport().drive();
+        transport2.createTransport().drive();
+
+    }
+}

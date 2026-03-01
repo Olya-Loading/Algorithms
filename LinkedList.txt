@@ -1,0 +1,17 @@
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        LinkedList<Integer> students = new LinkedList<>();
+        students.add(1);
+        System.out.println(students);
+        students.addFirst(2);
+        System.out.println(students);
+        students.addLast(3);
+        System.out.println(students);
+        students.remove(2);
+        System.out.println(students);
+
+
+    }
+}

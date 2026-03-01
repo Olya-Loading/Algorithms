@@ -1,0 +1,132 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class Main {
+    public static void main(String[] args) {
+    Map<String, Integer> map = new Map<String,Integer>();
+    map.put("key1", 1);
+    map.put("key2", 2);
+    map.put("key3", 3);
+    map.put("key4", 4);
+    map.get_value("key1");
+    map.get_value("key3");
+    map.delete("key2");
+    map.get_value("key2");
+    map.get_all_keys();
+    }
+}
+class Map <K,V>{
+    static class Node<K,V>{
+        K key;
+        V value;
+        Node<K,V> next;
+        public Node(K key, V value, Node<K,V> next) {
+            this.key = key;
+            this.value = value;
+            this.next = next;
+        }
+    }
+    private static final int LEN_ARRAY = 10;
+    private static final float MAX_Procent = 0.75f;
+    private List<Node <K,V>> table ;
+    private  int size;
+    public Map() {
+        table = new ArrayList<>(LEN_ARRAY);
+        for (int i = 0; i < LEN_ARRAY; i++) {
+            table.add(null);
+        }
+        size = 0;
+    }
+    public int size() {
+        return size;
+    }
+    public int  get_index(K key) {
+        return hash_number(key) % table.size();
+    }
+    public String key_value(K key) {
+        return key.toString();
+    }
+    public int  hash_number(K key){
+        String word = key.toString();
+        int hash = 0;
+        for (char c : word.toCharArray()) {
+            hash +=c;
+        }
+        return hash;
+    }
+
+    public void  put(K key,V value ) {
+        if(table.size() * LEN_ARRAY == MAX_Procent){
+            resize();
+        }
+        int index = get_index(key);
+        Node <K,V> node = table.get(index);
+
+        while(node != null){
+            if((key== null& node.key==null)|| (Objects.equals(key, node.key))){
+                node.value = value;
+                return;
+            }
+            node = node.next;
+        }
+        table.set(index, new Node<>(key, value, table.get(index)));
+        size++;
+
+
+    }
+    public void  resize(){
+        List<Node<K,V>> old_list = table;
+        table = new ArrayList<>(LEN_ARRAY*2);
+        for (int i = 0; i < LEN_ARRAY*2; i++) {
+            table.add(null);
+        }
+        size = 0;
+        for (Node<K,V> node : old_list) {
+            while (node != null) {
+                put(node.key, node.value);
+                node = node.next;
+            }
+        }
+    }
+    public void delete(K key) {
+        int index = get_index(key);
+        Node <K,V> node = table.get(index);
+        if (node == null) {
+            return;
+        }
+        while (node.next != null) {
+            if (node.next.key == key) {
+                node.next = node.next.next;
+                size--;
+                return;
+            }
+            node = node.next;
+        }
+        table.set(index, null);
+        size--;
+    }
+    public void print_list(List<Node<K,V>> table){
+        for (Node<K,V> node : table) {
+            System.out.println(node.key+": "+node.value);
+        }
+    }
+    public void get_value (K key){
+        if(table.get(get_index(key))==null){
+            return;
+        }
+        for (Node<K,V> node : table) {
+            if ( node != null && node.key == key) {
+                System.out.println(node.value);
+                return;
+            }
+        }
+    }
+    public void get_all_keys (){
+        for (Node<K,V> node : table) {
+            if ( node != null) {
+                System.out.println(node.key + ": " + node.value);
+            }
+        }
+    }
+}

@@ -1,0 +1,66 @@
+public class Main{
+    public static void main(String[] args){
+        int[] a = new int[]{3,9,0,2,1};
+
+
+        System.out.println(Arrays.toString(mergeSort(a,0,4)));
+
+    }
+    public static int[] mergeSort(int[] args,int left, int right) {
+
+        if (args.length<2){
+            return args;
+        }
+        if (left < right) {
+            int mid = (right-left) / 2 + left;
+            mergeSort(args, left, mid);
+            mergeSort(args, mid + 1, right);
+            merge(args, left, right, mid);
+        }
+
+        return args;
+    }
+    public static void  merge(int[] args,int left, int right, int mid)  {
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+        int[] args1 = new int[n1];
+        int[] args2 = new int[n2];
+        for (int i = 0; i < n1; i++) {
+            args1[i] = args[i + left];
+        }
+
+
+
+        for (int h = 0; h< n2; h++) {
+            args2[h] = args[1 + mid + h];
+        }
+
+
+
+        int k = left;
+        int i = 0;
+        int j = 0;
+        while (i < n1 && j < n2) {
+            if (args1[i] <= args2[j]) {
+                args[k] = args1[i];
+                i++;
+            }
+            else {
+                args[k] = args2[j];
+                j++;
+            }
+            k++;
+        }
+        while (i < n1) {
+            args[k] = args1[i];
+            k++;
+            i++;
+        }
+        while (j < n2) {
+            args[k] = args2[j];
+            j++;
+            k++;
+        }
+    }
+
+}

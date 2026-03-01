@@ -1,0 +1,68 @@
+interface Button{
+    abstract void render();
+}
+abstract interface Checkbox{
+    abstract void render();
+}
+class WindowsButton implements Button{
+    @Override
+    public void render() {
+        System.out.println("Windows Button");
+    }
+
+}
+class WindowsCheckbox implements Checkbox{
+    @Override
+    public void render() {
+        System.out.println("Windows Checkbox");
+    }
+
+}
+class MacOSButton implements Button{
+    @Override
+    public void render() {
+        System.out.println("MacOS Button");
+    }
+
+}
+class MacOSCheckbox implements Checkbox{
+    @Override
+    public void render() {
+        System.out.println("MacOS Checkbox");
+    }
+
+}
+abstract class GUIFactory{
+     abstract Button createButton();
+     abstract Checkbox createCheckbox();
+}
+class WindowsFactory extends GUIFactory{
+    @Override
+    Button createButton() {
+        return new WindowsButton();
+    }
+    Checkbox createCheckbox() {
+        return new  WindowsCheckbox();
+    }
+}
+class MacOSFactory extends GUIFactory{
+    @Override
+     Button createButton() {
+        return new MacOSButton();
+    }
+    Checkbox createCheckbox() {
+        return new  MacOSCheckbox();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        GUIFactory f = new WindowsFactory();
+        f.createButton().render();
+        f.createCheckbox().render();
+        GUIFactory g = new MacOSFactory();
+        g.createCheckbox().render();
+        g.createButton().render();
+
+    }
+}

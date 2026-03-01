@@ -1,0 +1,32 @@
+public class Main {
+    public static void main(String[] args) {
+        final Object a = new Object();
+        final Object b = new Object();
+        Thread t1 = new Thread(()-> {
+            synchronized(a){
+                System.out.println("Ресурс А занят 1 потоком");
+            }
+            try {
+                Thread.sleep(100);
+            } catch (Exception e) {}
+            System.out.println("Поток 1 ожидает ресурс В");
+
+            synchronized(a){
+                System.out.println("Поток 1 пытается получить доступ к ресуру В");
+            }
+        });
+        Thread t2 = new Thread(()-> {
+        synchronized(b){
+            System.out.println("Ресурс B занят 2 потоком");
+        }
+            try {
+                Thread.sleep(100);
+            } catch (Exception e) {}
+            System.out.println("Поток 2 ожидает ресурс A");
+            synchronized(a){
+                System.out.println("Поток 2 пытается получить доступ к ресуру А");
+            }
+    });
+        t1.start();
+        t2.start();
+        }}

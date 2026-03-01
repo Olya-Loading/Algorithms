@@ -1,0 +1,43 @@
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        Stack<String> stack = new Stack<>();
+        while (true){
+            System.out.println("1 - проверить, пуст ли стек \n2 - написать верхний элемент стека, но не удалить его\n3 - удалить верхний элемент стека\n4 - поместить элемент в верхнюю часть стека \n5 - Возвращает позицию на основе 1, в которой объект находится в этом стеке.\n6 - добавить элемент\n7 - выйти");
+            int number = in.nextInt();
+            in.nextLine();
+
+            switch (number) {
+                case 1:
+                    System.out.println(stack.empty());
+                    break;
+                case 2:
+                    System.out.println(stack.pop());
+                    break;
+                case 3:
+
+                    System.out.println(stack.pop());
+                    break;
+                case 4:
+                    String line = in.nextLine();
+                    System.out.println(stack.push(line));
+                    break;
+                case 5:
+                    String line2 = in.nextLine();
+                    System.out.println(stack.search(line2));
+                    break;
+
+                case 7:
+                    System.exit(0);
+                    break;
+                case 6:
+                    String line3 = in.nextLine();
+                    stack.add(line3);
+                    break;
+
+                default:
+                    throw new AssertionError();
+            }
+        }
+
+    }}

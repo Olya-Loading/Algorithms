@@ -1,0 +1,39 @@
+import java.sql.SQLOutput;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        Queue queue = new LinkedList<>();
+        while (true){
+            System.out.println("1 - добавить элемент \n2 - удалить начало очереди(вывести то, что удалится) \n3 - получить 1 элемент, но не удалить его \n 4 - удалить 1 элемент или вернуть null(если его нет) \n7 - выйти");
+            int number = in.nextInt();
+            in.nextLine();
+            
+            switch (number) {
+                case 1:
+                    String line = in.nextLine();
+                    queue.add(line);
+                    System.out.println(queue);
+                    break;
+                    case 2:
+                        System.out.println(queue.remove());
+                        break;
+                        case 3:
+                            System.out.println(queue.peek());
+                            break;
+                                case 4:
+                                    System.out.println(queue.poll());
+                                    break;
+                                        case 7:
+                                        System.exit(0);
+                                        break;
+
+                default:
+                    throw new AssertionError();
+            }
+        }
+
+    }}

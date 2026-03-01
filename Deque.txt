@@ -1,0 +1,123 @@
+import java.sql.SQLOutput;
+import java.util.Deque;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Scanner;
+
+/*import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+class File_{
+    String directory;
+    String name;
+    File_(String directory, String name) {
+        this.directory = directory;
+    }
+    public void create_file(){
+        File file = new File(directory,name);
+    }
+    public void file_writer(File file, String text){
+        try(FileWriter writer = new FileWriter(name, false))
+        {
+            writer.write(text);
+
+            writer.flush();
+        }
+        catch(IOException ex){
+            System.out.println(ex.getMessage());
+        }
+
+    }
+    public static void read_file(File file){
+
+        try(FileReader reader = new FileReader(file))
+        {
+            // читаем посимвольно
+            int c;
+            while((c=reader.read())!=-1){
+
+                System.out.print((char)c);
+            }
+        }
+        catch(IOException exception){
+
+            System.out.println(exception.getMessage());
+        }
+
+    }
+    public static void delete_file(File name){
+            file.delete();
+
+    }
+    public static void ls(){
+        Path usrbin = Paths.get( "." );
+        try(DirectoryStream<Path> dirStream = Files.newDirectoryStream(usrbin)){
+            for (Path child : dirStream ) {
+                System.out.println( child );
+            }
+        }  catch(IOException ex){
+
+            System.out.println(ex.getMessage());
+        }
+    }
+
+}
+  
+public class Main{
+    public static void main(String[] args) {
+        while tru
+    }
+}*/
+public class Main {
+    public static void main(String[] args) {
+        Scanner in = new Scanner(System.in);
+        Deque queue = new LinkedList<>();
+        while (true){
+            System.out.println("1 - добавить элемент в начало \n2 - добавить элемент в конец списка\n3 - содержит ли очередь этот элемент\n 4 - получить 1 элемент, но не удалить его \n 5 - получить последний элемент очереди, но не удалить его\n 6 -  удалить 1 элемент списка и написать его\n 7 - удалить последний элемент очереди и написать его  \n8 - выйти");
+            int number = in.nextInt();
+            in.nextLine();
+
+            switch (number) {
+                case 1:
+                    String line = in.nextLine();
+                    queue.addFirst(line);
+                    System.out.println(queue);
+                    break;
+                    case 2:
+                        String line2 = in.nextLine();
+                        queue.addLast(line2);
+                        System.out.println(queue);
+                        break;
+                        case 3:
+                            String line3 = in.nextLine();
+                            System.out.println(queue.contains(line3));
+                            break;
+                                case 4:
+                                    System.out.println(queue.getFirst());
+                                    break;
+                                    case 5:
+                                        System.out.println(queue.getLast());
+                                        break;
+                                        case 6:
+                                            System.out.println(queue.removeFirst());
+                                            break;
+                                            case 7:
+                                                System.out.println(queue.removeLast());
+                                        case 8:
+                                        System.exit(0);
+                                        break;
+
+                                        default:
+                                            throw new AssertionError();
+            }
+        }
+
+    }}
+
+
